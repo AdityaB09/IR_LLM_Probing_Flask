@@ -1,0 +1,573 @@
+/* ------------------------------------------------------------------
+   Global layout & theme
+   ------------------------------------------------------------------ */
+
+:root {
+  --bg-main: #020617;
+  --bg-elevated: #050a1f;
+  --bg-elevated-soft: #070c27;
+  --accent-1: #f97316;
+  --accent-2: #22d3ee;
+  --accent-3: #a855f7;
+  --accent-soft: rgba(248, 113, 113, 0.12);
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --border-subtle: rgba(148, 163, 184, 0.25);
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.85);
+  --shadow-card: 0 14px 30px rgba(15, 23, 42, 0.9);
+  --shadow-soft-inner: 0 0 0 1px rgba(148, 163, 184, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 0% -20%, #0b1120 0, transparent 55%),
+    radial-gradient(circle at 100% 120%, #060821 0, transparent 60%),
+    linear-gradient(160deg, #020617 0%, #020617 40%, #000 100%);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------------
+   Nav bar
+   ------------------------------------------------------------------ */
+
+.nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(14px);
+  background: linear-gradient(
+      to bottom,
+      rgba(2, 6, 23, 0.96),
+      rgba(2, 6, 23, 0.82)
+    );
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0.5rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: #f9fafb;
+}
+
+.nav-brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #f97316, #ea580c);
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.16);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.4rem;
+  font-size: 0.95rem;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  transition: all 0.18s ease-out;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #f9fafb;
+  background: radial-gradient(circle at 20% 0, #22d3ee33, transparent 60%);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.45);
+}
+
+/* ------------------------------------------------------------------
+   Main layout & typography
+   ------------------------------------------------------------------ */
+
+.page-shell {
+  max-width: 1320px;
+  margin: 1.75rem auto 3.5rem auto;
+  padding: 0 1.75rem 3rem 1.75rem;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.75rem 0;
+  color: #f9fafb;
+}
+
+.page-title {
+  font-size: 1.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.page-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+/* Subtle “glass” container for each page header block */
+.page-header-card {
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 18px;
+  background: radial-gradient(circle at top left, #020617, #020617f5);
+  border: 1px solid rgba(30, 64, 175, 0.6);
+  box-shadow: 0 14px 24px rgba(15, 23, 42, 0.75);
+}
+
+/* ------------------------------------------------------------------
+   Cards & grids
+   ------------------------------------------------------------------ */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: radial-gradient(circle at top left, #020617, #020617, #000);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-card), var(--shadow-soft-inner);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.06), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.05), transparent 60%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Content wrapper so text sits above gradients */
+.card-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Titles inside cards */
+.card h2,
+.card h3 {
+  margin-bottom: 0.75rem;
+}
+
+/* ------------------------------------------------------------------
+   Form elements
+   ------------------------------------------------------------------ */
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+select,
+input[type="number"],
+input[type="text"],
+textarea {
+  width: 100%;
+  background: #020617;
+  border-radius: 999px;
+  border: 1px solid rgba(75, 85, 99, 0.9);
+  padding: 0.55rem 0.85rem;
+  color: var(--text-main);
+  font-size: 0.94rem;
+  outline: none;
+  transition: all 0.16s ease-out;
+}
+
+textarea {
+  border-radius: 16px;
+  min-height: 90px;
+  resize: vertical;
+}
+
+select:focus,
+input[type="number"]:focus,
+input[type="text"]:focus,
+textarea:focus {
+  border-color: rgba(56, 189, 248, 0.95);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.65);
+}
+
+/* ------------------------------------------------------------------
+   Buttons & CTA
+   ------------------------------------------------------------------ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.7rem 2.8rem;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 0.98rem;
+  color: #111827;
+  background-image: linear-gradient(120deg, #f97316, #facc15, #22c55e);
+  background-size: 180% 180%;
+  box-shadow:
+    0 18px 40px rgba(248, 113, 22, 0.45),
+    0 0 0 1px rgba(148, 163, 184, 0.4);
+  transition: all 0.18s ease-out;
+}
+
+.btn-primary:hover {
+  transform: translateY(-0.5px) scale(1.01);
+  background-position: 90% 0;
+  box-shadow:
+    0 22px 45px rgba(248, 113, 22, 0.6),
+    0 0 0 1px rgba(251, 191, 36, 0.8);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow:
+    0 9px 22px rgba(15, 23, 42, 0.85),
+    0 0 0 1px rgba(148, 163, 184, 0.5);
+}
+
+.btn-secondary {
+  border-radius: 999px;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.16s ease-out;
+}
+
+.btn-secondary:hover {
+  background: rgba(30, 64, 175, 0.55);
+  border-color: rgba(129, 140, 248, 0.95);
+}
+
+/* ------------------------------------------------------------------
+   Tables
+   ------------------------------------------------------------------ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: var(--shadow-soft-inner);
+}
+
+thead {
+  background: linear-gradient(to right, #0f172a, #020617);
+}
+
+th,
+td {
+  padding: 0.65rem 0.9rem;
+  font-size: 0.86rem;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+tbody tr:nth-child(odd) {
+  background: rgba(15, 23, 42, 0.96);
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(17, 24, 39, 0.96);
+}
+
+tbody tr:hover {
+  background: rgba(30, 64, 175, 0.6);
+}
+
+/* ------------------------------------------------------------------
+   Chart frames (for all Matplotlib PNGs)
+   ------------------------------------------------------------------ */
+
+.chart-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.4rem;
+  margin-top: 1.3rem;
+}
+
+.chart-card {
+  background: radial-gradient(circle at top left, #020617, #020617 40%, #000);
+  border-radius: var(--radius-xl);
+  padding: 1.1rem 1.25rem 1.3rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 8% -10%,
+    rgba(56, 189, 248, 0.3),
+    transparent 60%
+  );
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.chart-card-header {
+  position: relative;
+  z-index: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.chart-card-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.chart-frame {
+  position: relative;
+  z-index: 1;
+  border-radius: 18px;
+  padding: 0.35rem;
+  background: radial-gradient(circle at top, #020617, #020617, #000);
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.95);
+}
+
+.chart-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+/* For the small radar chart */
+.chart-frame--radar img {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------
+   Results page text blocks
+   ------------------------------------------------------------------ */
+
+.results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.6rem;
+}
+
+.results-summary {
+  background: radial-gradient(circle at top left, #020617, #020617 55%, #000);
+  border-radius: var(--radius-xl);
+  padding: 1.4rem 1.6rem;
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  box-shadow: var(--shadow-card);
+}
+
+.results-summary p {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #e5e7eb;
+}
+
+.results-summary strong {
+  color: #fbbf24;
+}
+
+/* ------------------------------------------------------------------
+   Loader overlay (for Run Probe + Compare)
+   ------------------------------------------------------------------ */
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+      circle at 15% 0,
+      rgba(56, 189, 248, 0.19),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 120%,
+      rgba(248, 113, 22, 0.35),
+      transparent 55%
+    ),
+    rgba(15, 23, 42, 0.96);
+  display: none; /* toggled with .show */
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+  backdrop-filter: blur(16px);
+}
+
+.loading-overlay.show {
+  display: flex;
+}
+
+.loading-panel {
+  padding: 1.6rem 2.1rem;
+  border-radius: 24px;
+  background: radial-gradient(circle at top left, #020617, #020617f7);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow:
+    0 18px 45px rgba(15, 23, 42, 0.95),
+    0 0 0 1px rgba(15, 23, 42, 0.85);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 3px solid rgba(148, 163, 184, 0.6);
+  border-top-color: var(--accent-1);
+  border-right-color: var(--accent-2);
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-text-main {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.loading-text-sub {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* A tiny “progress” bar purely for vibes */
+.loading-progress {
+  margin-top: 0.6rem;
+  height: 3px;
+  width: 140px;
+  border-radius: 999px;
+  background: rgba(30, 64, 175, 0.8);
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(56, 189, 248, 0.95),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: loading-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  55% {
+    transform: translateX(20%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* Utility class for when JS toggles .hidden */
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------
+   Misc utility
+   ------------------------------------------------------------------ */
+
+.muted {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-muted);
+}

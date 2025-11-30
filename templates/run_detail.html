@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="page-header-row">
+    <h1>Run #{{ run.run_id }} · {{ run.model_name }} on {{ task_label }}</h1>
+    <div class="page-header-meta">
+      <span>Samples: {{ run.num_samples }}</span>
+      <span>Layers: {{ run.num_layers }}</span>
+      <span>Classes: {{ run.num_classes }}</span>
+      <a class="btn-secondary" href="{{ url_for('download_report', run_id=run.run_id) }}">
+        ⬇️ Download report
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="page-section three-col">
+  <div class="card">
+    <h2>Layerwise Accuracy &amp; F1</h2>
+    <canvas id="layerMetricsChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Calibration Error (ECE)</h2>
+    <canvas id="eceChart"></canvas>
+  </div>
+  <div class="card">
+    <h2>Information Flow Radar</h2>
+    <canvas id="radarChart"></canvas>
+  </div>
+</section>
+
+<section class="page-section two-col">
+  <div class="card">
+    <h2>Summary</h2>
+    <p>{{ explanation|safe }}</p>
+  </div>
+  <div class="card">
+    <h2>Run notes</h2>
+    <form method="post" action="{{ url_for('add_note', run_id=run.run_id) }}" class="form-grid">
+      <textarea name="note" rows="4" placeholder="Add an observation about this run…">{{ run.get("note", "") }}</textarea>
+      <button type="submit" class="btn-primary">Save note</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function() {
+    const metrics = {{ run.layer_metrics | tojson }};
+    const labels = metrics.map(m => m.layer_index);
+    const f1 = metrics.map(m => m.f1_weighted);
+    const acc = metrics.map(m => m.accuracy);
+    const ece = metrics.map(m => m.ece);
+
+    const ctx1 = document.getElementById('layerMetricsChart');
+    if (ctx1) {
+      new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'F1 (weighted)', data: f1, tension: 0.3 },
+            { label: 'Accuracy', data: acc, tension: 0.3 },
+          ],
+        },
+        options: {
+          responsive: true,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: { beginAtZero: true, max: 1.0 },
+            x: { title: { display: true, text: 'Layer index' } }
+          }
+        }
+      });
+    }
+
+    const ctx2 = document.getElementById('eceChart');
+    if (ctx2) {
+      new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{ label: 'ECE', data: ece }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: 'ECE' } },
+            x: { title: { display: true, text: 'Layer index' } }
+          }
+        }
+      });
+    }
+
+    const radar = {{ radar_data | tojson }};
+    const ctx3 = document.getElementById('radarChart');
+    if (ctx3 && radar.labels.length > 0) {
+      new Chart(ctx3, {
+        type: 'radar',
+        data: {
+          labels: radar.labels,
+          datasets: [{ label: 'Information profile', data: radar.values, fill: true }]
+        },
+        options: {
+          responsive: true,
+          scales: { r: { beginAtZero: true, min: 0, max: 1.0 } }
+        }
+      });
+    }
+  })();
+</script>
+{% endblock %}

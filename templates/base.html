@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LLM Probing Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/styles.css') }}"
+  />
+</head>
+<body>
+ 
+  <div id="global-loader" class="loading-overlay">
+    <div class="loading-panel">
+      <div class="loading-spinner"></div>
+      <div>
+        <div class="loading-text-main">Running probe…</div>
+        <div class="loading-text-sub">
+          Extracting hidden states, training layerwise probes, and computing metrics.
+        </div>
+        <div class="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- rest of layout -->
+
+
+  <header class="top-nav">
+    <div class="top-nav-left">
+      <span class="app-dot"></span>
+      <span class="app-title">LLM Probing Lab</span>
+    </div>
+    <nav class="top-nav-links">
+      <a href="{{ url_for('index') }}">Dashboard</a>
+      <a href="{{ url_for('run_probe_view') }}">Run Probe</a>
+      <a href="{{ url_for('history_view') }}">Run History</a>
+      <a href="{{ url_for('compare_view') }}">Compare Models</a>
+      <a href="{{ url_for('explore_view') }}">Dataset Explorer</a>
+      <a href="{{ url_for('benchmarks_view') }}">Benchmarks</a>
+      <a href="{{ url_for('task_insights_view') }}">Task Insights</a>
+      <a href="{{ url_for('metrics_explorer_view') }}">Metrics</a>
+    </nav>
+  </header>
+
+  <main class="page-root">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+  <script>
+  function attachLoaderToForms() {
+    const loader = document.getElementById("global-loader");
+    if (!loader) return;
+
+    function show() {
+      loader.classList.add("show");
+    }
+
+    // Run Probe & Compare forms
+    const forms = document.querySelectorAll("form[data-show-loader='true']");
+    forms.forEach((f) => {
+      f.addEventListener("submit", () => {
+        show();
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", attachLoaderToForms);
+</script>
+
+</body>
+</html>

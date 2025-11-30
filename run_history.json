@@ -1,0 +1,699 @@
+[
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764482621050",
+    "timestamp": "2025-11-30T06:03:41.050828Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764481974788",
+    "timestamp": "2025-11-30T05:52:54.788372Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764481822140",
+    "timestamp": "2025-11-30T05:50:22.140168Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764479782704",
+    "timestamp": "2025-11-30T05:16:22.704730Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sms_spam",
+    "task_display_name": "SMS Spam Detection (Kaggle)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 0,
+    "best_f1": 0.9901431740270216,
+    "best_acc": 0.99,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.02925706072890722
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.0215986863837064
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.025392202251749464
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.02080267625643186
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.020440443473106085
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.02127820697800637
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.99,
+        "f1_weighted": 0.9901431740270216,
+        "ece": 0.020779141412987402
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764479056247",
+    "timestamp": "2025-11-30T05:04:16.247992Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "hate_speech",
+    "task_display_name": "Hate Speech & Offensive Language (Kaggle)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 3,
+    "best_layer": 6,
+    "best_f1": 0.8674216524216526,
+    "best_acc": 0.87,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.87,
+        "f1_weighted": 0.8433050847457628,
+        "ece": 0.03884729510141226
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.86,
+        "f1_weighted": 0.8514539939332658,
+        "ece": 0.07346492255364871
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.84,
+        "f1_weighted": 0.8328511943896558,
+        "ece": 0.07420416272147626
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.8287157894736841,
+        "ece": 0.06947919065647007
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.85,
+        "f1_weighted": 0.8349937170143252,
+        "ece": 0.07393781528290443
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.84,
+        "f1_weighted": 0.8359411764705882,
+        "ece": 0.08866797376611188
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.87,
+        "f1_weighted": 0.8674216524216526,
+        "ece": 0.06078487153959729
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764478812228",
+    "timestamp": "2025-11-30T05:00:12.228900Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764478129486",
+    "timestamp": "2025-11-30T04:48:49.486707Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "imdb_reviews",
+    "task_display_name": "IMDB Movie Reviews Sentiment (Kaggle)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 6,
+    "best_f1": 0.7698382072153552,
+    "best_acc": 0.77,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.69,
+        "f1_weighted": 0.690155388471178,
+        "ece": 0.08508930166068067
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.7,
+        "f1_weighted": 0.6978084415584415,
+        "ece": 0.029058397542222322
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.67,
+        "f1_weighted": 0.6697678625263792,
+        "ece": 0.06588118070101964
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7502252026824142,
+        "ece": 0.04063620476614846
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.77,
+        "f1_weighted": 0.7693739288234701,
+        "ece": 0.09246607952527779
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.08298701671293497
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.77,
+        "f1_weighted": 0.7698382072153552,
+        "ece": 0.08864230039883086
+      }
+    ],
+    "example_predictions": [
+      {
+        "text": "This is a must-see documentary movie for anyone who fears that modern youth has lost its taste for real-life adventure and its sense of morality. Darius Goes West is an amazing roller-coaster of a story. We live the lives of Darius and the crew as they embark on the journey of a lifetime. Darius has Duchenne Muscular Dystrophy, a disease which affects all the muscles in his body. He is confined to a wheelchair, and needs round-the-clock attention. So how could this crew of young friends possibly manage to take him on a 6,000 mile round-trip to the West Coast and back? Watch the movie and experience the ups and downs of this great adventure - laugh and cry with the crew as they cope with unimaginable challenges along the way, and enjoy the final triumph when they arrive back three weeks later in their home town to a rapturous reception and some great surprises!",
+        "gold": 1,
+        "pred": 1,
+        "confidence": 0.9918533590192302
+      },
+      {
+        "text": "Although most Americans have little knowledge of his work other than Star Wars, Alec Guinness produced an amazing body of work--particularly in the 1940s-1950s--ranging from dramas to quirky comedies. I particularly love his comedies, as they are so well-done and seem so natural and real on the screen--far different from the usual fare from Hollywood.<br /><br />This being said, this was the film that sparked my interest in these movies. It's plot was so odd and cute that it is very unlikely the film would have been made anywhere--except for Ealing Studios--which had a particular fondness for \"little\" films like this one.<br /><br />Guinness is a nerdy little scientist that works for a textile company. He wants to experiment in order to create a synthetic fabric that is indestructible, though he is not working for the company as a researcher but for janitorial work! So, he tends to sneak into labs (either during the day if no one suspects or at night) and try his hand at inventing. Repeatedly, he is caught (such as after he blew up the lab) and given the boot until one day he actually succeeds! Then, despite the importance of the discovery, he sets off a completely unanticipated chain of events--and then the fun begins.<br /><br />The film is a wonderful satire that pokes fun at industry, unions, the government and people in general.",
+        "gold": 1,
+        "pred": 1,
+        "confidence": 0.9887477197389777
+      },
+      {
+        "text": "An extremely down-to-earth, well made and acted \"Rodeo\" Western. No gussied up stars needed here as all cast members were regular people telling a real life story about a rodeo hustler and his entourage in the 60's and 70's West. But hats off particularly to Slim Pickens for giving what I think was his signature performance, especially given the fact that he had been a rodeo clown in real life. His role went far beyond the mere clown role as he deeply dealt with all the \"ups and downs\" of the hard-nosed rodeo life and the psychological devastation that so frequently surrounds such a life style. He and Mr. Coburn teamed up extremely well as partners, not only on the circuit itself, but also in the real world outside the corral. Also, check out Anne Archer as Coburn's Native American love interest in the latter part of the movie. Must have been one of her first roles. <br /><br />Not as flashy, perhaps, as \"Junior Bonner\", but equally heart rendering and impacting in its portrayal. Thanks to the Encore Western Channel for showing this true grit of an under-rated movie from time to time.",
+        "gold": 1,
+        "pred": 1,
+        "confidence": 0.9834301735909917
+      },
+      {
+        "text": "This movie is very violent, yet exciting with original dialog and cool characters. It has one of the most moving stories and is very true to life. The movie start off with action star Leo Fong as a down and out cop who is approaching the end of his career, when he stumbles on to a big case that involves corruption, black mail and murder. This is where the killings start. From start finish Fong delivers in this must see action caper. This movie also co-stars Richard Roundtree.<br /><br />I really enjoyed this film as a child but as I got older I realized that this film is pretty cheesy and not very good. I would not recommend this film and the action is very, very bad.",
+        "gold": 0,
+        "pred": 1,
+        "confidence": 0.955684760151899
+      },
+      {
+        "text": "In 1993, with the success of the first season of Batman: The Animated Series, Warner Brothers commissioned the team responsible for the hit-show with producing a feature-length movie, originally slated for Direct-To-Video, but bumped up to theatrical status. It would become known as Batman: Mask of the Phantasm. Ten years after Phantasm, we have had an additional three feature-films released from the boys at the WB, Sub-Zero, Return of the Joker, and now, Mystery of the Batwoman joins the family.<br /><br />The plot is basic and in many ways similar to Mask of the Phantasm: A new female vigilante modeling herself after Batman has begun targeting operations run by Gotham mob boss Rupert Thorne and Oswald Cobblepot AKA The Penguin. Now, Batman must attempt to unravel the mystery of the Batwoman before she crosses the line.<br /><br />The animation is the sleeker, futuristic style that was utilized for Batman: The Animated Series' fifth and sixth seasons (AKA The New Batman Adventures). , it's quite nicely done, and just as sleek as Return of the Joker's animation. There is also some use of CGI, but it's minor compared to the overabundance of it in Sub-Zero. The music was alright. Different and exotic and similar to the Justice League score, although the points in the score when the old animated Batman theme comes up will be sure to send waves of nostalgia through the older fans' rodent-shaped hearts.<br /><br />Kevin Conroy, as always, does a wonderful job as Bruce Wayne and Batman. It's also great to have the old Batman: The Animated Series alumni back; that includes Bob Hastings (Commissioner Gordon), Robert Costanzo (Detective Bullock), Tara Strong (Barbara Gordon/Batgirl; her cameo hints at the romantic-relationship between her and Bruce that was mentioned in Batman Beyond), and Efrem Zimbalist Jr.(Alfred).<br /><br />Villains were also great - especially given that Rupert Thorne, the old mob boss from the original series, appears for the first time since the fourth season.<br /><br />Overall, while not quite reaching the standard set by Mask of the Phantasm ten years ago, MOTB carries on the torch quite nicely for the animated Batman films. And if you have the DVD and are a hardcore fan, you will love the five-minute short Chase Me.",
+        "gold": 1,
+        "pred": 0,
+        "confidence": 0.933909013588838
+      },
+      {
+        "text": "I watched this series out of curiosity,wanting to see if they could possibly and with ALL this modern technology,out do Cecil B. DeMille's classic epic of 1956, starring Charleton Heston,Yul Brenner and Sir Cedric Hardwicke. Of course, I was let down. Yes, they had all the Biblical characters correct, but they didn't give us any of the spectacular theatrical scenes, that held your interest throughout the first movie. If you going to have a mini-series, you have to have some \"rivoting\" scenes, the \"Burning bush\", Parting the \"RED Sea\",drowning \"Pharohs Armies\", \"building Sethi's Pyramids\", could have been done with todays' technology on the scale of blockbuster movies such as \"Lord of the Rings\" or the Matrix. Obviously, they didn't want to leave a LASTING impression of \"faith and sacrifice\", which is much needed in these trouble times.",
+        "gold": 0,
+        "pred": 1,
+        "confidence": 0.9097493688192655
+      }
+    ],
+    "run_id": "1764476921564",
+    "timestamp": "2025-11-30T04:28:41.564517Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764476874898",
+    "timestamp": "2025-11-30T04:27:54.898858Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "sarcasm_kaggle",
+    "task_display_name": "Sarcasm Detection (Kaggle headlines)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 2,
+    "best_layer": 3,
+    "best_f1": 0.838520386717108,
+    "best_acc": 0.84,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.76,
+        "f1_weighted": 0.76,
+        "ece": 0.058909056710612986
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.75,
+        "f1_weighted": 0.7469644176961251,
+        "ece": 0.08705174079798413
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.8,
+        "f1_weighted": 0.7955383955383956,
+        "ece": 0.04188673064098326
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.061815935705009595
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.84,
+        "f1_weighted": 0.838520386717108,
+        "ece": 0.03343030875815698
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.8,
+        "f1_weighted": 0.796943972835314,
+        "ece": 0.08349608443220075
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.8,
+        "f1_weighted": 0.8,
+        "ece": 0.09187824095728948
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764476666597",
+    "timestamp": "2025-11-30T04:24:26.597168Z"
+  },
+  {
+    "model_name": "distilbert-base-uncased",
+    "task_name": "ag_news",
+    "task_display_name": "AG News Topic Classification (Kaggle)",
+    "max_samples": 500,
+    "max_length": 64,
+    "num_samples": 500,
+    "num_layers": 7,
+    "num_classes": 4,
+    "best_layer": 6,
+    "best_f1": 0.8690369657296881,
+    "best_acc": 0.87,
+    "layer_metrics": [
+      {
+        "layer_index": 0,
+        "accuracy": 0.81,
+        "f1_weighted": 0.8085982669214854,
+        "ece": 0.06407007947509608
+      },
+      {
+        "layer_index": 1,
+        "accuracy": 0.81,
+        "f1_weighted": 0.8090365315134485,
+        "ece": 0.06270972292995558
+      },
+      {
+        "layer_index": 2,
+        "accuracy": 0.82,
+        "f1_weighted": 0.8182820605287248,
+        "ece": 0.06729636219054536
+      },
+      {
+        "layer_index": 3,
+        "accuracy": 0.87,
+        "f1_weighted": 0.8675749418411433,
+        "ece": 0.0374846125250621
+      },
+      {
+        "layer_index": 4,
+        "accuracy": 0.83,
+        "f1_weighted": 0.8277106056751572,
+        "ece": 0.09193918676478466
+      },
+      {
+        "layer_index": 5,
+        "accuracy": 0.85,
+        "f1_weighted": 0.8488125071671826,
+        "ece": 0.05363706693897054
+      },
+      {
+        "layer_index": 6,
+        "accuracy": 0.87,
+        "f1_weighted": 0.8690369657296881,
+        "ece": 0.04397800493339079
+      }
+    ],
+    "example_predictions": [],
+    "run_id": "1764476628354",
+    "timestamp": "2025-11-30T04:23:48.354286Z"
+  }
+]

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Probe Efficiency Lab · LLM Probing Lab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Probe Efficiency Lab</h1>
+  <p class="page-subtitle">
+    How many training examples does each model–task combo need to reach good performance?
+  </p>
+</div>
+
+<section class="card">
+  <canvas id="efficiency-chart"></canvas>
+  <p class="card-helper mt-sm">
+    Each point is a run. X-axis = max_samples, Y-axis = best F1. Hover to see model and task.
+  </p>
+</section>
+
+<script>
+  const EFFICIENCY_POINTS = {{ points | tojson }};
+</script>
+{% endblock %}

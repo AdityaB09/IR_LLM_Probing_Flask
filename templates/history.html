@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="card">
+    <h1>Run History</h1>
+    {% if history %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Run</th>
+            <th>Task</th>
+            <th>Model</th>
+            <th>Best F1</th>
+            <th>Best layer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in history %}
+            <tr>
+              <td>
+                <a href="{{ url_for('run_detail', run_id=r.run_id) }}">
+                  #{{ r.run_id }}
+                </a>
+              </td>
+              <td>
+                {{ r.get("task_display_name", tasks.get(r.task_name, r.task_name)) }}
+              </td>
+              <td>{{ r.model_name }}</td>
+              <td>{{ "%.3f"|format(r.best_f1) }}</td>
+              <td>{{ r.best_layer }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No runs logged yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

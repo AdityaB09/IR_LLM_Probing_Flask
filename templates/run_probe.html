@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section two-col">
+  <div class="card">
+    <h1>Configure a Probe Run</h1>
+
+    {% if error_message %}
+      <div class="alert alert-error">
+        <strong>Run failed:</strong> {{ error_message }}
+      </div>
+    {% endif %}
+
+    <form id="run-form" method="post" action="{{ url_for('run_probe_view') }}" class="form-grid" data-show-loader="true">
+      <label>
+        <span>Model</span>
+        <select name="model_name">
+          {% for key, label in models.items() %}
+            <option value="{{ key }}"
+              {% if preselected_model == key %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Task</span>
+        <select name="task_name">
+          {% for key, label in tasks.items() %}
+            <option value="{{ key }}"
+              {% if preselected_task == key %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Max samples</span>
+        <input type="number" name="max_samples" value="500" min="100" max="5000" />
+        <small>Higher = smoother curves, lower = faster runs.</small>
+      </label>
+
+      <label>
+        <span>Max sequence length</span>
+        <input type="number" name="max_length" value="64" min="32" max="256" />
+      </label>
+
+      <button class="btn-primary wide" type="submit">
+        🚀 Launch Probing Run
+      </button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>What happens under the hood?</h2>
+    <ol class="steps-list">
+      <li>Download &amp; cache the dataset (Kaggle or NLTK).</li>
+      <li>Sample <em>N</em> examples and split into train/test.</li>
+      <li>Extract hidden states from every transformer layer.</li>
+      <li>Train a logistic regression probe per layer.</li>
+      <li>Compute accuracy, weighted F1, and calibration error (ECE).</li>
+    </ol>
+    <p>
+      The result is a <strong>profile of information flow</strong> across depth:
+      you can see where sentiment, toxicity, or structure becomes most linearly
+      separable.
+    </p>
+  </div>
+</section>
+{% endblock %}

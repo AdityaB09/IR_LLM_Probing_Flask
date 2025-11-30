@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="card">
+    <h1>Dataset Explorer</h1>
+
+    <form method="get" action="{{ url_for('explore_view') }}" class="form-inline">
+      <label>
+        <span>Task</span>
+        <select name="task" onchange="this.form.submit()">
+          {% for key, label in tasks.items() %}
+            <option value="{{ key }}"
+              {% if current_task == key %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+    </form>
+
+    <p>
+      Inspect a few examples, label distribution, and review length histogram.
+    </p>
+  </div>
+</section>
+
+<section class="page-section two-col">
+  <div class="card">
+    <h2>Label distribution</h2>
+    <ul>
+      {% for label, count in label_counts.items() %}
+        <li>
+          <strong>Label {{ label }}:</strong> {{ count }} examples
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Length histogram</h2>
+    <canvas id="lengthHistogramChart"></canvas>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="card">
+    <h2>Sample texts</h2>
+    <ul class="examples-list">
+      {% for ex in examples %}
+        <li>
+          <p class="example-text">{{ ex.text }}</p>
+          <p class="example-meta">Label {{ ex.label }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  (function() {
+    const bins = {{ length_hist.bins | tojson }};
+    const counts = {{ length_hist.counts | tojson }};
+
+    const ctx = document.getElementById('lengthHistogramChart');
+    if (!ctx) return;
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: bins,
+        datasets: [{ label: 'Number of examples', data: counts }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: { title: { display: true, text: 'Length bucket (tokens)' } },
+          y: { beginAtZero: true, title: { display: true, text: 'Count' } }
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="card">
+    <h1>Compare Models</h1>
+    <form id="compare-form" method="post" action="{{ url_for('compare_view') }}" class="form-grid compare-grid" data-show-loader="true">
+      <label>
+        <span>Task</span>
+        <select name="task_name">
+          {% for key, label in tasks.items() %}
+            <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Model A</span>
+        <select name="model_a">
+          {% for key, label in models.items() %}
+            <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Model B</span>
+        <select name="model_b">
+          {% for key, label in models.items() %}
+            <option value="{{ key }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Max samples</span>
+        <input type="number" name="max_samples" value="500" min="100" max="5000" />
+      </label>
+
+      <label>
+        <span>Max sequence length</span>
+        <input type="number" name="max_length" value="64" min="32" max="256" />
+      </label>
+
+      <button class="btn-primary wide" type="submit">
+        🧪 Run Comparison
+      </button>
+    </form>
+
+    {% if error_message %}
+      <div class="alert alert-error">
+        {{ error_message }}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if comparison %}
+<section class="page-section">
+  <div class="card">
+    <h2>
+      {{ comparison.task_label }} – {{ comparison.model_a_label }} vs {{ comparison.model_b_label }}
+    </h2>
+    <canvas id="compareChart"></canvas>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="card">
+    <h2>What does this comparison tell us?</h2>
+    <p>{{ summary|safe }}</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if comparison %}
+<script>
+  (function() {
+    const a = {{ comparison.metrics_a | tojson }};
+    const b = {{ comparison.metrics_b | tojson }};
+    const labels = a.map(m => m.layer_index);
+
+    const f1a = a.map(m => m.f1_weighted);
+    const f1b = b.map(m => m.f1_weighted);
+
+    const ctx = document.getElementById('compareChart');
+    if (!ctx) return;
+
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: '{{ comparison.model_a_label }}', data: f1a, tension: 0.3 },
+          { label: '{{ comparison.model_b_label }}', data: f1b, tension: 0.3 },
+        ],
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          y: { beginAtZero: true, max: 1.0, title: { display: true, text: 'F1 (weighted)' } },
+          x: { title: { display: true, text: 'Layer index' } }
+        }
+      }
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

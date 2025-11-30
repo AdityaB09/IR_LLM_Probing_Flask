@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Layer Trends Lab · LLM Probing Lab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Layer Trends Lab</h1>
+  <p class="page-subtitle">
+    Average F1 at each depth, aggregated over all tasks, for every model.
+  </p>
+</div>
+
+<section class="card">
+  <canvas id="layer-trends-chart"></canvas>
+</section>
+
+<script>
+  const LAYER_TRENDS = {{ series | tojson }};
+</script>
+{% endblock %}

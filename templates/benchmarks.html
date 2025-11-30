@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="card">
+    <h1>Global Benchmarks Board</h1>
+    {% if summary %}
+      <p>{{ summary|safe }}</p>
+    {% else %}
+      <p>No benchmark runs recorded yet.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if rows %}
+<section class="page-section two-col">
+  <div class="card">
+    <h2>Top configurations</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Run</th>
+          <th>Task</th>
+          <th>Model</th>
+          <th>Best F1</th>
+          <th>Best Acc</th>
+          <th>Best layer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>
+              <a href="{{ url_for('run_detail', run_id=r.run_id) }}">
+                #{{ r.run_id }}
+              </a>
+            </td>
+            <td>{{ r.task_label }}</td>
+            <td>{{ r.model_name }}</td>
+            <td>{{ "%.3f"|format(r.best_f1) }}</td>
+            <td>{{ "%.3f"|format(r.best_acc) }}</td>
+            <td>{{ r.best_layer }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Best F1 by configuration</h2>
+    <canvas id="benchmarksChart"></canvas>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if rows %}
+<script>
+  (function() {
+    const labels = {{ rows | map(attribute="task_label") | list | tojson }};
+    const f1 = {{ rows | map(attribute="best_f1") | list | tojson }};
+    const models = {{ rows | map(attribute="model_name") | list | tojson }};
+
+    const ctx = document.getElementById('benchmarksChart');
+    if (!ctx) return;
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels.map((t, i) => `${t} – ${models[i]}`),
+        datasets: [{ label: 'Best F1', data: f1 }]
+      },
+      options: {
+        responsive: true,
+        indexAxis: 'y',
+        scales: {
+          x: { beginAtZero: true, max: 1.0 },
+        },
+        plugins: {
+          legend: { display: false }
+        }
+      }
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="card">
+    <h1>Metrics Explorer</h1>
+    <form method="post" action="{{ url_for('metrics_explorer_view') }}" class="form-grid metrics-grid">
+      <label>
+        <span>Task filter</span>
+        <select name="task_name">
+          <option value="">All tasks</option>
+          {% for key, label in tasks.items() %}
+            <option value="{{ key }}"
+              {% if selected_task == key %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Model filter</span>
+        <select name="model_name">
+          <option value="">All models</option>
+          {% for key, label in models.items() %}
+            <option value="{{ key }}"
+              {% if selected_model == key %}selected{% endif %}>
+              {{ label }}
+            </option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        <span>Sort by</span>
+        <select name="metric">
+          <option value="best_f1" {% if selected_metric == "best_f1" %}selected{% endif %}>
+            Best F1
+          </option>
+          <option value="best_acc" {% if selected_metric == "best_acc" %}selected{% endif %}>
+            Best accuracy
+          </option>
+          <option value="ece" {% if selected_metric == "ece" %}selected{% endif %}>
+            Mean ECE (ascending)
+          </option>
+        </select>
+      </label>
+
+      <button type="submit" class="btn-primary">
+        🔍 Update view
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="card">
+    <h2>Runs</h2>
+    {% if runs %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Run</th>
+            <th>Task</th>
+            <th>Model</th>
+            <th>Best F1</th>
+            <th>Best Acc</th>
+            <th>Best layer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in runs %}
+            <tr>
+              <td>
+                <a href="{{ url_for('run_detail', run_id=r.run_id) }}">
+                  #{{ r.run_id }}
+                </a>
+              </td>
+              <td>
+                {{ r.get("task_display_name", tasks.get(r.task_name, r.task_name)) }}
+              </td>
+              <td>{{ r.model_name }}</td>
+              <td>{{ "%.3f"|format(r.best_f1) }}</td>
+              <td>{{ "%.3f"|format(r.best_acc) }}</td>
+              <td>{{ r.best_layer }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No runs match the current filters.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

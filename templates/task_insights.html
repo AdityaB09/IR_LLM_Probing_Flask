@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="card">
+    <h1>Task Difficulty Insights</h1>
+    <p>
+      We aggregate best-layer F1 across models for each task and rank them
+      from easiest to hardest. Lower average F1 generally indicates a more
+      challenging probing benchmark.
+    </p>
+  </div>
+</section>
+
+{% if insights %}
+<section class="page-section two-col">
+  <div class="card">
+    <h2>Task difficulty ranking</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Mean F1</th>
+          <th>Std</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in insights %}
+          <tr>
+            <td>{{ t.task_label }}</td>
+            <td>{{ "%.3f"|format(t.mean_f1) }}</td>
+            <td>{{ "%.3f"|format(t.std_f1) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Insights per task</h2>
+    <ul class="examples-list">
+      {% for t in insights %}
+        <li>
+          <p><strong>{{ t.task_label }}</strong></p>
+          <p class="example-meta">{{ t.summary|safe }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

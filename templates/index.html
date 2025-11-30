@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-section">
+  <div class="hero-row">
+    <div class="hero-main-card">
+      <h1>Dashboard</h1>
+      <p>
+        Explore how frozen transformer models encode tasks across depth.
+        Launch a new probe run, compare architectures, or inspect datasets –
+        everything lives in this one lab.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="{{ url_for('run_probe_view') }}">
+          🚀 Run a new probe
+        </a>
+        <a class="btn-secondary" href="{{ url_for('compare_view') }}">
+          📊 Compare models
+        </a>
+      </div>
+    </div>
+    <div class="hero-side-card">
+      <h2>Tasks in this lab</h2>
+      <ul class="pill-list">
+        {% for key, label in tasks.items() %}
+          <li>
+            <span class="pill-label">{{ label }}</span>
+            {% if TASK_BLURBS.get(key) %}
+              <p class="pill-sub">{{ TASK_BLURBS[key] }}</p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="card">
+    <h2>Recent runs</h2>
+    {% if recent_runs %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Run</th>
+            <th>Task</th>
+            <th>Model</th>
+            <th>Best F1</th>
+            <th>Best layer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in recent_runs %}
+            <tr>
+              <td>
+                <a href="{{ url_for('run_detail', run_id=r.run_id) }}">
+                  #{{ r.run_id }}
+                </a>
+              </td>
+              <td>
+                {{ r.get("task_display_name", tasks.get(r.task_name, r.task_name)) }}
+              </td>
+              <td>{{ r.model_name }}</td>
+              <td>{{ "%.3f"|format(r.best_f1) }}</td>
+              <td>{{ r.best_layer }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No runs yet – launch one from the <strong>Run Probe</strong> page.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

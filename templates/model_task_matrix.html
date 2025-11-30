@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Model–Task Scoreboard · LLM Probing Lab{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Model–Task Scoreboard</h1>
+  <p class="page-subtitle">
+    Best F1 score achieved for each (model, task) pair across all recorded runs.
+  </p>
+</div>
+
+<section class="card">
+  <table class="table heatmap">
+    <thead>
+    <tr>
+      <th>Task \ Model</th>
+      {% for m in models %}
+        <th>{{ m }}</th>
+      {% endfor %}
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+      <tr>
+        <td class="task-label">{{ row.task_label }}</td>
+        {% for cell in row.cells %}
+          {% set f = cell.f1 %}
+          {% if f is not none %}
+            {% set intensity = (f * 100) | int %}
+            <td class="heat-cell" data-f1="{{ '%.3f'|format(f) }}">
+              {{ "%.3f"|format(f) }}
+            </td>
+          {% else %}
+            <td class="heat-cell heat-empty">–</td>
+          {% endif %}
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="card-helper mt-sm">
+    Darker cells indicate stronger performance (higher best F1). Use this as a quick IR-style “scoreboard”
+    to pick interesting model–task combinations to probe further.
+  </p>
+</section>
+{% endblock %}
